@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mallikanti Bharath Kumar — AI/ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #050a0e;
+    --bg2: #0c1318;
+    --bg3: #111a22;
+    --surface: #0f1c26;
+    --border: rgba(0,220,180,0.10);
+    --border2: rgba(0,220,180,0.22);
+    --accent: #00dcb4;
+    --accent2: #00aaff;
+    --accent3: #7b5cff;
+    --text: #e8f4f0;
+    --muted: #7fa89a;
+    --muted2: #4a6e62;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+    --display: 'Syne', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Grid noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,220,180,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,220,180,0.015) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2.5rem;
+    background: rgba(5,10,14,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 2.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1.hero-name {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  h1.hero-name span {
+    color: var(--accent);
+  }
+
+  .hero-role {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: var(--muted);
+    margin-bottom: 2rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-desc {
+    max-width: 540px;
+    color: var(--muted);
+    font-weight: 300;
+    font-size: 1.05rem;
+    margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 4rem;
+  }
+
+  .btn-primary {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    padding: 0.9rem 2rem;
+    background: var(--accent);
+    color: #050a0e;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .btn-primary:hover {
+    background: #00fff0;
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    padding: 0.9rem 2rem;
+    background: transparent;
+    color: var(--accent);
+    text-decoration: none;
+    border: 0.5px solid var(--border2);
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    background: rgba(0,220,180,0.05);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-num {
+    font-family: var(--display);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-num span {
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--muted2);
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  /* Floating accent shape */
+  .hero-visual {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 380px;
+    height: 380px;
+    pointer-events: none;
+    opacity: 0.35;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 2.5rem;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  h2.section-title {
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 3rem;
+    line-height: 1.1;
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--bg2);
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+    font-size: 1.05rem;
+  }
+
+  .about-interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    padding: 0.35rem 0.9rem;
+    border: 0.5px solid var(--border2);
+    color: var(--muted);
+    background: rgba(0,220,180,0.04);
+    transition: all 0.2s;
+  }
+
+  .tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .about-cgpa {
+    background: var(--surface);
+    border: 0.5px solid var(--border2);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cgpa-num {
+    font-family: var(--display);
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .cgpa-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--muted2);
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  .cgpa-sub {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+    font-weight: 300;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--bg); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    border: 0.5px solid var(--border);
+  }
+
+  .skill-category {
+    padding: 2rem;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .skill-category:hover {
+    background: var(--surface);
+  }
+
+  .skill-cat-title {
+    font-family: var(--display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .skill-list li {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .skill-list li::before {
+    content: '›';
+    color: var(--accent);
+    font-size: 1rem;
+  }
+
+  /* EXPERIENCE */
+  #experience {
+    background: var(--bg2);
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .exp-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border2);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+  }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .exp-title {
+    font-family: var(--display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.02em;
+  }
+
+  .exp-org {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted2);
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.8rem;
+    border: 0.5px solid var(--border);
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .exp-bullets li {
+    color: var(--muted);
+    font-weight: 300;
+    font-size: 0.97rem;
+    padding-left: 1.5rem;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.8rem;
+    top: 0.15rem;
+  }
+
+  .exp-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+  }
+
+  .tech-pill {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    padding: 0.25rem 0.7rem;
+    background: rgba(0,170,255,0.08);
+    border: 0.5px solid rgba(0,170,255,0.25);
+    color: var(--accent2);
+    letter-spacing: 0.04em;
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--bg); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-4px);
+    background: var(--bg3);
+  }
+
+  .project-card:nth-child(1) .project-num { color: var(--accent); }
+  .project-card:nth-child(2) .project-num { color: var(--accent2); }
+  .project-card:nth-child(3) .project-num { color: var(--accent3); }
+  .project-card:nth-child(4) .project-num { color: #ff6b6b; }
+  .project-card:nth-child(5) .project-num { color: #ffd166; }
+
+  .project-num {
+    font-family: var(--display);
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+    opacity: 0.15;
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    letter-spacing: -0.05em;
+  }
+
+  .project-name {
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    color: var(--muted);
+    font-weight: 300;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    flex: 1;
+  }
+
+  .project-highlight {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    padding: 0.5rem 0;
+    border-top: 0.5px solid var(--border);
+    margin-bottom: 1rem;
+    letter-spacing: 0.02em;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .ptag {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+    border: 0.5px solid var(--border);
+    color: var(--muted2);
+    letter-spacing: 0.04em;
+  }
+
+  /* CERTIFICATIONS */
+  #certifications {
+    background: var(--bg2);
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .cert-card {
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .cert-card:hover {
+    border-color: var(--border2);
+  }
+
+  .cert-issuer {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .cert-issuer.google { color: #4285f4; }
+  .cert-issuer.oracle { color: #f80000; }
+  .cert-issuer.ibm { color: #0f62fe; }
+  .cert-issuer.cisco { color: #00bceb; }
+
+  .cert-name {
+    font-family: var(--display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--bg);
+    text-align: center;
+  }
+
+  .contact-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-email {
+    font-family: var(--display);
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    display: inline-block;
+    margin: 1.5rem 0;
+    border-bottom: 0.5px solid var(--border2);
+    padding-bottom: 0.25rem;
+    transition: border-color 0.2s;
+  }
+
+  .contact-email:hover {
+    border-color: var(--accent);
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .contact-link {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.6rem 1.5rem;
+    border: 0.5px solid var(--border);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .contact-phone {
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    color: var(--muted2);
+    margin-top: 0.5rem;
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    padding: 1.5rem 2.5rem;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted2);
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes rotateSlow {
+    from { transform: translateY(-50%) rotate(0deg); }
+    to { transform: translateY(-50%) rotate(360deg); }
+  }
+
+  .hero-inner > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-tag { animation-delay: 0.1s; }
+  h1.hero-name { animation-delay: 0.2s; }
+  .hero-role { animation-delay: 0.3s; }
+  .hero-desc { animation-delay: 0.4s; }
+  .hero-ctas { animation-delay: 0.5s; }
+  .hero-stats { animation-delay: 0.6s; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--muted2); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .hero-stats { gap: 2rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">MBK</a>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#certifications">certs</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <!-- decorative background hexagon -->
+  <svg class="hero-visual" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="animation: rotateSlow 40s linear infinite;">
+    <polygon points="190,10 360,100 360,280 190,370 20,280 20,100" stroke="#00dcb4" stroke-width="0.5" fill="none"/>
+    <polygon points="190,40 330,115 330,265 190,340 50,265 50,115" stroke="#00dcb4" stroke-width="0.3" fill="none" opacity="0.5"/>
+    <polygon points="190,80 300,140 300,250 190,310 80,250 80,140" stroke="#00aaff" stroke-width="0.5" fill="none" opacity="0.7"/>
+    <circle cx="190" cy="190" r="60" stroke="#7b5cff" stroke-width="0.4" fill="none"/>
+    <circle cx="190" cy="190" r="90" stroke="#00dcb4" stroke-width="0.2" stroke-dasharray="4 6" fill="none"/>
+    <!-- nodes -->
+    <circle cx="190" cy="10" r="3" fill="#00dcb4"/>
+    <circle cx="360" cy="100" r="3" fill="#00dcb4"/>
+    <circle cx="360" cy="280" r="3" fill="#00dcb4"/>
+    <circle cx="190" cy="370" r="3" fill="#00dcb4"/>
+    <circle cx="20" cy="280" r="3" fill="#00dcb4"/>
+    <circle cx="20" cy="100" r="3" fill="#00dcb4"/>
+    <circle cx="190" cy="130" r="4" fill="#00aaff"/>
+    <circle cx="190" cy="250" r="4" fill="#7b5cff"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-tag">AI/ML Engineer · Hyderabad, India</div>
+    <h1 class="hero-name">Mallikanti<br/><span>Bharath</span> Kumar</h1>
+    <p class="hero-role">Generative AI · Computer Vision · NLP</p>
+    <p class="hero-desc">Building intelligent systems that bridge cutting-edge research and real-world impact. From DRDO defense imagery to multilingual crop diagnostics — AI that actually works.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Get in touch</a>
+      <a href="#projects" class="btn-secondary">View projects</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">9<span>.4</span></div>
+        <div class="stat-label">CGPA</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">17<span>%</span></div>
+        <div class="stat-label">Detection improvement @ DRDO</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">18<span>k+</span></div>
+        <div class="stat-label">Training images</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">96<span>%</span></div>
+        <div class="stat-label">Classification accuracy</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">background</div>
+    <h2 class="section-title">About me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm an AI/ML Engineer pursuing a B.E. in Computer Science at Methodist College of Engineering and Technology, Hyderabad. I've had the opportunity to intern at both Google and DRDO (DRDL), building production-oriented AI systems from the ground up.</p>
+        <p>My work spans the full AI lifecycle — from training deep learning models on large-scale datasets, to deploying intelligent applications on cloud platforms. I'm particularly passionate about the intersection of Generative AI, LLMs, and real-world applications in agriculture, cybersecurity, and beyond.</p>
+        <p>When I'm not training models, I'm exploring MLOps patterns, working on RAG pipelines, or building full-stack AI web apps with React and Flask.</p>
+        <div class="about-interests">
+          <span class="tag">Generative AI</span>
+          <span class="tag">Large Language Models</span>
+          <span class="tag">Computer Vision</span>
+          <span class="tag">NLP</span>
+          <span class="tag">MLOps</span>
+          <span class="tag">AI Product Development</span>
+          <span class="tag">Cloud AI Deployment</span>
+          <span class="tag">Semantic Search</span>
+        </div>
+      </div>
+      <div>
+        <div class="about-cgpa">
+          <div class="cgpa-num">9.4</div>
+          <div class="cgpa-label">CGPA · B.E. Computer Science</div>
+          <div class="cgpa-sub">Methodist College of Engineering and Technology<br/>Expected Graduation: 2026</div>
+        </div>
+        <div class="about-cgpa" style="margin-top:1rem;">
+          <div style="font-family:var(--mono);font-size:0.72rem;color:var(--muted2);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.4rem;">internship experience</div>
+          <div style="font-family:var(--display);font-size:1.1rem;font-weight:700;color:var(--text);">Google</div>
+          <div style="font-size:0.85rem;color:var(--muted);font-weight:300;margin-bottom:0.6rem;">AI/ML Engineering</div>
+          <div style="font-family:var(--display);font-size:1.1rem;font-weight:700;color:var(--text);">DRDO · DRDL, Hyderabad</div>
+          <div style="font-size:0.85rem;color:var(--muted);font-weight:300;">Machine Learning — May 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">technical proficiency</div>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <div class="skill-cat-title">Languages</div>
+        <ul class="skill-list">
+          <li>Python</li>
+          <li>C</li>
+          <li>TypeScript</li>
+          <li>Linux</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">ML Frameworks</div>
+        <ul class="skill-list">
+          <li>TensorFlow</li>
+          <li>PyTorch</li>
+          <li>Keras</li>
+          <li>Scikit-learn</li>
+          <li>OpenCV</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">AI & Deep Learning</div>
+        <ul class="skill-list">
+          <li>BERT / Transformers</li>
+          <li>Faster R-CNN</li>
+          <li>ResNet / CNN</li>
+          <li>Generative AI</li>
+          <li>Prompt Engineering</li>
+          <li>RAG Pipelines</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">LLM & GenAI</div>
+        <ul class="skill-list">
+          <li>LangChain</li>
+          <li>Gemini API</li>
+          <li>FAISS (Vector DB)</li>
+          <li>Semantic Search</li>
+          <li>LLM APIs</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Cloud & DevOps</div>
+        <ul class="skill-list">
+          <li>Google Cloud (Vertex AI)</li>
+          <li>Oracle Cloud</li>
+          <li>AWS</li>
+          <li>Docker</li>
+          <li>Git</li>
+          <li>REST APIs</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Web & Data</div>
+        <ul class="skill-list">
+          <li>React</li>
+          <li>Node.js</li>
+          <li>Flask</li>
+          <li>MySQL / SQL</li>
+          <li>ETL Pipelines</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">work history</div>
+    <h2 class="section-title">Experience</h2>
+    <div class="exp-card" style="margin-bottom:1.5rem;">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">AI/ML Virtual Intern</div>
+          <div class="exp-org">Google — via Cohort Program</div>
+        </div>
+        <div class="exp-date">Virtual Internship</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Completed an AI/ML virtual internship program organized by Google through the Cohort initiative, gaining hands-on exposure to Google's AI tooling and infrastructure.</li>
+        <li>Worked on Generative AI and prompt engineering concepts, applying Google Cloud (Vertex AI) and Gemini API in practical project contexts.</li>
+        <li>Developed skills in building and deploying intelligent applications using Google's cloud-native AI ecosystem.</li>
+      </ul>
+      <div class="exp-tech">
+        <span class="tech-pill">Generative AI</span>
+        <span class="tech-pill">Gemini API</span>
+        <span class="tech-pill">Vertex AI</span>
+        <span class="tech-pill">Google Cloud</span>
+        <span class="tech-pill">Prompt Engineering</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Machine Learning Intern</div>
+          <div class="exp-org">DRDL · Defence Research and Development Laboratory (DRDO), Hyderabad</div>
+        </div>
+        <div class="exp-date">May 2025</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Improved object detection accuracy by <strong style="color:var(--accent)">17%</strong> using Faster R-CNN on the COCO dataset through targeted model optimization.</li>
+        <li>Optimized anchor boxes and hyperparameters to reduce false positives and significantly improve inference speed.</li>
+        <li>Evaluated models on defense-grade imagery datasets — working under real operational constraints.</li>
+        <li>Collaborated directly with DRDO scientists to benchmark and document model performance results.</li>
+      </ul>
+      <div class="exp-tech">
+        <span class="tech-pill">Python</span>
+        <span class="tech-pill">PyTorch</span>
+        <span class="tech-pill">Faster R-CNN</span>
+        <span class="tech-pill">OpenCV</span>
+        <span class="tech-pill">COCO Dataset</span>
+        <span class="tech-pill">Deep Learning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">featured work</div>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-name">Sentinel AI — Cyber Threat Detection</div>
+        <div class="project-desc">AI-powered cybersecurity platform for phishing and threat detection using transformer models and multimodal deep learning. Combines BERT semantic analysis with a hybrid CNN + feedforward architecture for real-time detection.</div>
+        <div class="project-highlight">↗ Targeting &gt;96% benchmark accuracy</div>
+        <div class="project-tags">
+          <span class="ptag">BERT</span>
+          <span class="ptag">NLP</span>
+          <span class="ptag">CNN</span>
+          <span class="ptag">LLM APIs</span>
+          <span class="ptag">PyTorch</span>
+          <span class="ptag">Transformers</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-name">Multilingual Crop Disease Detection System</div>
+        <div class="project-desc">Deep learning agricultural assistant trained on 18,000+ crop images achieving 96% classification accuracy. Features Gemini-powered chatbot with voice interaction across 7 languages for farmers in the field.</div>
+        <div class="project-highlight">↗ 18,000+ images · 96% accuracy · 7 languages</div>
+        <div class="project-tags">
+          <span class="ptag">ResNet-18</span>
+          <span class="ptag">TensorFlow</span>
+          <span class="ptag">Gemini API</span>
+          <span class="ptag">React</span>
+          <span class="ptag">Flask</span>
+          <span class="ptag">Multilingual</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-name">Plant Disease RAG Chatbot</div>
+        <div class="project-desc">Retrieval-Augmented Generation agricultural assistant combining semantic search over plant disease knowledge bases with voice-enabled, multilingual interaction for accessible farming guidance.</div>
+        <div class="project-highlight">↗ RAG pipeline · voice enabled · multilingual</div>
+        <div class="project-tags">
+          <span class="ptag">RAG</span>
+          <span class="ptag">LangChain</span>
+          <span class="ptag">FAISS</span>
+          <span class="ptag">LLM APIs</span>
+          <span class="ptag">NLP</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">04</div>
+        <div class="project-name">DDoS Detection App</div>
+        <div class="project-desc">A network security application that detects Distributed Denial-of-Service (DDoS) attacks in real time using machine learning-based traffic analysis. Identifies anomalous patterns and attack signatures to protect infrastructure from volumetric and protocol-based threats.</div>
+        <div class="project-highlight">↗ Real-time traffic analysis · ML-based anomaly detection</div>
+        <div class="project-tags">
+          <span class="ptag">Machine Learning</span>
+          <span class="ptag">Network Security</span>
+          <span class="ptag">Python</span>
+          <span class="ptag">Scikit-learn</span>
+          <span class="ptag">Anomaly Detection</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <div class="section-label">credentials</div>
+    <h2 class="section-title">Certifications</h2>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-issuer google">Google</div>
+        <div class="cert-name">Generative AI & Prompt Engineering</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-issuer oracle">Oracle</div>
+        <div class="cert-name">Oracle Cloud Foundations</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-issuer ibm">IBM</div>
+        <div class="cert-name">Cybersecurity Fundamentals</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-issuer cisco">Cisco</div>
+        <div class="cert-name">Python Essentials</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner contact-inner">
+    <div class="section-label" style="justify-content:center;">get in touch</div>
+    <h2 class="section-title" style="text-align:center;">Let's build AI<br/>together</h2>
+    <p style="color:var(--muted);font-weight:300;font-size:1.05rem;max-width:440px;margin:0 auto 1rem;">Open to AI Engineering, ML Research, Generative AI, and Computer Vision opportunities. Let's talk.</p>
+    <a href="mailto:m.bharathkumar2005@gmail.com" class="contact-email">m.bharathkumar2005@gmail.com</a>
+    <div class="contact-phone">+91 90147 98804</div>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/bharath-kumar-m-45002a2a8" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/sinifive" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Mallikanti Bharath Kumar</p>
+  <p>AI/ML Engineer · Hyderabad, India</p>
+</footer>
+
+</body>
+</html>
